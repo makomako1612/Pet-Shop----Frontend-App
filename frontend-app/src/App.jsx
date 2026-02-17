@@ -1,15 +1,13 @@
-import React from "react";
-import Router from "./router/Router";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+// src/App.jsx
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Layout from "./layout/Layout";
-import AnimalsPage from "./pages/AnimalsPage";
-import CategoriesPage from "./pages/CategoriesPage";
-
-
-function App() {
-  return <Router />;
-}
+// Pages
+import HomePage from "./pages/HomePage";
+import AnimalsPage from "./features/animals/AnimalsPage";
+import CategoriesPage from "./features/categories/CategoriesPage";
+import WishlistPage from "./features/wishlist/WishlistPage"; 
+import CartPage from "./features/cart/CartPage";
+import AnimalDetail from "./features/animals/AnimalDetail";
 
 
 function App() {
@@ -17,9 +15,22 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
-          <Route index element={<Navigate to="/animals" />} />
+          {/* Homepage */}
+          <Route index element={<HomePage />} />
+
+          {/* Animals */}
           <Route path="animals" element={<AnimalsPage />} />
+          <Route path="animals/:id" element={<AnimalDetail />} />
+
+          {/* Categories */}
           <Route path="categories" element={<CategoriesPage />} />
+
+          {/* Wishlist & Cart */}
+          <Route path="wishlist" element={<WishlistPage />} />
+          <Route path="cart" element={<CartPage />} />
+
+          {/* Fallback route */}
+          <Route path="*" element={<HomePage />} />
         </Route>
       </Routes>
     </BrowserRouter>
@@ -27,4 +38,5 @@ function App() {
 }
 
 export default App;
+
 

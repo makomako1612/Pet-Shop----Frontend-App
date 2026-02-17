@@ -1,15 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
-
 import animalsReducer from "../features/animals/animalsSlice";
 import categoriesReducer from "../features/categories/categoriesSlice";
-import animalCategoryReducer from "../features/relations/animalCategorySlice";
+import cartReducer from "../features/cart/cartSlice";
+import wishlistReducer from "../features/wishlist/wishlistSlice";
 
 export const store = configureStore({
   reducer: {
     animals: animalsReducer,
     categories: categoriesReducer,
-    animalCategory: animalCategoryReducer,
-  },
+    cart: cartReducer,
+    wishlist: wishlistReducer
+  }
 });
-
-export default store;
